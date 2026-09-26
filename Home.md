@@ -15,15 +15,16 @@ reachable from a browser or from Discord.
 | API | Python 3.12, FastAPI, Pydantic v2 |
 | DB | Postgres, SQLAlchemy 2.0, Alembic |
 | Web | plain HTML/CSS/JS today, no build step; Vite + React + TypeScript, TanStack Query, Tailwind when it needs one |
-| Bot | discord.py |
+| Discord client | discord.py, in `discord-client/` |
 | Photos | S3, presigned uploads |
 | Hosting | AWS App Runner + RDS + CloudFront |
 | Local dev | Docker Compose: postgres + minio |
 
 ## Shape
 
-One FastAPI core, two front doors. The Discord bot is not a second app — it's a thin
-client calling the same API the browser does.
+One FastAPI core, two front doors. The Discord client is not a second app — it calls
+the same API the browser does. Its folder is `discord-client/`, not `discord/`, which would
+shadow the `discord.py` import.
 
 Everything sits behind one CloudFront domain (`/` → React, `/api/*` → App Runner,
 `/photos/*` → S3). Same-origin means plain session cookies, no CORS, no JWT juggling.
@@ -43,7 +44,7 @@ Three, seeded at deploy. No sign-up flow.
 3. Auth + the three roles
 4. React app
 5. S3 photo uploads
-6. Discord bot
+6. Discord client
 7. AWS infra + CI
 
 Deploy last, once we know what we're deploying.
